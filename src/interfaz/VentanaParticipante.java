@@ -39,7 +39,7 @@ public class VentanaParticipante extends VentanaPrincipal {
         if (opcion.equals(MIS_TORNEOS)) {
             return new PanelMisTorneos(fachada, loginActual);
         } else if (opcion.equals(INSCRIBIRME)) {
-            return new PanelInscribirse(fachada, loginActual);
+            return new PanelInscribirse(fachada, loginActual, false);
         } else if (opcion.equals(SALIRME)) {
             return new PanelSalirme(fachada, loginActual);
         } else if (opcion.equals(CONSULTAR_TORNEOS)) {

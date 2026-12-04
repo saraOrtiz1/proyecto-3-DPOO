@@ -27,11 +27,14 @@ import fachada.OperacionRechazadaException;
  * Inscripción a un torneo (HU-T02, T05, T06). Solo se muestran los torneos con
  * inscripciones abiertas. Según la modalidad del torneo se activan los campos
  * de pareja o de equipo, y el código de pago solo se pide si el torneo es competitivo.
+ * Los empleados no pagan inscripción: en su caso el código solo aplica para lo que
+ * paga su pareja en un torneo competitivo de dobles, y es opcional.
  */
 public class PanelInscribirse extends JPanel implements PanelActualizable, ActionListener, ListSelectionListener {
 
     private FachadaTorneos fachada;
     private String login;
+    private boolean esEmpleado;
 
     private JList<String> lista;
     private JLabel lblSeleccion;
@@ -40,9 +43,10 @@ public class PanelInscribirse extends JPanel implements PanelActualizable, Actio
     private JTextField txtIntegrantes;
     private JTextField txtPago;
 
-    public PanelInscribirse(FachadaTorneos fachada, String login) {
+    public PanelInscribirse(FachadaTorneos fachada, String login, boolean esEmpleado) {
         this.fachada = fachada;
         this.login = login;
+        this.esEmpleado = esEmpleado;
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
@@ -106,6 +110,10 @@ public class PanelInscribirse extends JPanel implements PanelActualizable, Actio
         boolean dobles = torneo != null && torneo.contains("| DOBLES |");
         boolean conjunto = torneo != null && torneo.contains("| CONJUNTO |");
         boolean competitivo = torneo != null && torneo.contains("| Competitivo |");
+        if (esEmpleado) {
+            // El empleado no paga; solo puede aplicar el pago de su pareja
+            competitivo = competitivo && dobles;
+        }
         lblSeleccion.setText(torneo == null ? "(ninguno)" : UtilInterfaz.darId(torneo));
         txtPareja.setEnabled(dobles);
         txtEquipo.setEnabled(conjunto);
@@ -134,7 +142,9 @@ public class PanelInscribirse extends JPanel implements PanelActualizable, Actio
         String pago = null;
         if (txtPago.isEnabled()) {
             pago = txtPago.getText().trim();
-            if (pago.isEmpty()) {
+            if (pago.isEmpty() && esEmpleado) {
+                pago = null;
+            } else if (pago.isEmpty()) {
                 mostrarError("Este torneo es competitivo: escriba el código de confirmación del pago.");
                 return;
             }

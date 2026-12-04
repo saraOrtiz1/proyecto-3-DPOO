@@ -41,11 +41,23 @@ public class VentanaEmpleado extends VentanaPrincipal {
         if (opcion.equals(MIS_TORNEOS)) {
             return new PanelMisTorneos(fachada, loginActual);
         } else if (opcion.equals(INSCRIBIRME)) {
-            return new PanelInscribirse(fachada, loginActual);
+            return new PanelInscribirse(fachada, loginActual, true);
         } else if (opcion.equals(SALIRME)) {
             return new PanelSalirme(fachada, loginActual);
         } else if (opcion.equals(CONSULTAR_TORNEOS)) {
             return new PanelConsultarTorneos(fachada);
+        } else if (opcion.equals(MIS_TURNOS)) {
+            return new PanelMisTurnos(fachada, loginActual);
+        } else if (opcion.equals(CAMBIO_TURNO)) {
+            return new PanelCambioTurno(fachada, loginActual);
+        } else if (opcion.equals(MIS_SOLICITUDES)) {
+            return new PanelMisSolicitudes(fachada, loginActual);
+        } else if (opcion.equals(SUGERIR)) {
+            return new PanelSugerirProducto(comercio, loginActual);
+        } else if (opcion.equals(MIS_SUGERENCIAS)) {
+            return new PanelMisSugerencias(comercio, loginActual);
+        } else if (opcion.equals(ALERGENOS)) {
+            return new PanelAlergenos(comercio, loginActual);
         }
         return new PanelPendiente(opcion);
     }
