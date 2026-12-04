@@ -42,6 +42,8 @@ import deportivo.ParticipanteTorneo;
 import deportivo.Premio;
 import deportivo.ReservaInstalacion;
 import deportivo.Torneo;
+import estadisticas.HistorialRanking;
+import estadisticas.RegistroRanking;
 import deportivo.TorneoCompetitivo;
 import deportivo.TorneoRecreativo;
 import fachada.OperacionesComercio;
@@ -370,6 +372,30 @@ public class PersistenciaClub {
                 for (BonoDescuento b : u.darBonos()) {
                     pw.println(b.getId() + ";" + u.getLogin() + ";" + b.getPorcentaje() + ";" + b.isUsado());
                 }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Historial de ranking (gráfica de líneas)
+    // ------------------------------------------------------------------
+
+    /** ranking.txt: login;disciplina;fecha(AAAA-MM-DD);puntaje, en el orden en que ocurrieron. */
+    public void cargarHistorialRanking(HistorialRanking historial) throws Exception {
+        for (String[] p : leerLineasArchivo("ranking.txt")) {
+            if (p.length < 4) {
+                continue;
+            }
+            historial.registrar(p[0].trim(), p[1].trim(), java.time.LocalDate.parse(p[2].trim()),
+                    Integer.parseInt(p[3].trim()));
+        }
+    }
+
+    public void guardarHistorialRanking(HistorialRanking historial) throws Exception {
+        try (PrintWriter pw = abrir("ranking.txt")) {
+            pw.println("# login;disciplina;fecha(AAAA-MM-DD);puntaje");
+            for (RegistroRanking r : historial.getRegistros()) {
+                pw.println(r.getLogin() + ";" + r.getDisciplina() + ";" + r.getFecha() + ";" + r.getPuntaje());
             }
         }
     }

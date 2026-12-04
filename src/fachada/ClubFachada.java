@@ -33,6 +33,7 @@ import deportivo.ParticipanteTorneo;
 import deportivo.PosicionTorneo;
 import deportivo.Premio;
 import deportivo.SolicitudCambioTurno;
+import estadisticas.HistorialRanking;
 import deportivo.Torneo;
 import deportivo.TorneoCompetitivo;
 import deportivo.Turno;
@@ -53,6 +54,7 @@ public class ClubFachada implements FachadaTorneos {
     private RegistroTurnos registroTurnos;
     private PersistenciaClub persistencia;
     private OperacionesComercio comercio;
+    private final HistorialRanking historialRanking = new HistorialRanking();
 
     public ClubFachada(OperacionesComercio comercio, RegistroTurnos registroTurnos, PersistenciaClub persistencia) {
         this.comercio = comercio;
@@ -154,8 +156,23 @@ public class ClubFachada implements FachadaTorneos {
     public void registrarResultado(String loginAdmin, String idTorneo, String idEncuentro, int marcadorLocal,
             int marcadorVisitante) {
         validarAdministrador(loginAdmin);
-        gestorTorneos.buscar(idTorneo).registrarResultado(idEncuentro, marcadorLocal, marcadorVisitante);
+        Torneo torneo = gestorTorneos.buscar(idTorneo);
+        torneo.registrarResultado(idEncuentro, marcadorLocal, marcadorVisitante);
+        guardarPuntajesEnHistorial(torneo, torneo.buscarEncuentro(idEncuentro));
     }
+
+    /** Después de cada resultado se anota el puntaje nuevo de cada jugador (gráfica de ranking). */
+    private void guardarPuntajesEnHistorial(Torneo torneo, Encuentro encuentro) {
+        java.time.LocalDate hoy = java.time.LocalDate.now();
+        List<ParticipanteTorneo> lados = List.of(encuentro.getLocal(), encuentro.getVisitante());
+        for (ParticipanteTorneo lado : lados) {
+            for (Usuario u : lado.darIntegrantes()) {
+                historialRanking.registrar(u.getLogin(), torneo.getDisciplina(), hoy, u.darElo(torneo.getDisciplina()));
+            }
+        }
+    }
+
+    public HistorialRanking getHistorialRanking() { return historialRanking; }
 
     @Override
     public void finalizarTorneo(String loginAdmin, String idTorneo) {
@@ -458,6 +475,7 @@ public class ClubFachada implements FachadaTorneos {
             persistencia.cargarInstalaciones(gestorInstalacion, autenticador);
             persistencia.cargarTorneos(gestorTorneos, autenticador);
             persistencia.cargarBonos(autenticador);
+            persistencia.cargarHistorialRanking(historialRanking);
         } catch (Exception e) {
             System.out.println("Error cargando los datos: " + e.getMessage());
         }
@@ -471,6 +489,7 @@ public class ClubFachada implements FachadaTorneos {
             persistencia.guardarReservas(gestorInstalacion);
             persistencia.guardarTorneos(gestorTorneos);
             persistencia.guardarBonos(autenticador);
+            persistencia.guardarHistorialRanking(historialRanking);
         } catch (Exception e) {
             System.out.println("Error guardando los datos: " + e.getMessage());
         }
