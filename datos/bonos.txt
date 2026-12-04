@@ -1,1 +1,10 @@
 # idBono;login;porcentaje;usado
+B-T5-1;socio1;20.0;false
+B-T2-1;socio1;20.0;false
+B-T8-1;socio2;20.0;false
+B-T10-1;socio2;20.0;false
+B-T12-1;socio2;20.0;false
+B-T1-1;socio3;20.0;false
+B-T3-1;socio3;20.0;false
+B-T6-1;socio4;20.0;false
+B-T9-1;socio4;20.0;false

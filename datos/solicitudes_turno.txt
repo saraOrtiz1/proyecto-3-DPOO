@@ -1,0 +1,2 @@
+# idSolicitud;idTurno;loginSolicitante;loginReemplazo;nombreReemplazo;rolReemplazo;estado
+S1;T1;entrenador1;entrenador3;Camilo Vargas;ENTRENADOR;PENDIENTE

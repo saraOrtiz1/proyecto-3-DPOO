@@ -46,4 +46,13 @@ public class UtilInterfaz {
         }
         lista.setModel(modelo);
     }
+
+    /** "Tienda Norte (5 productos)" -> "Tienda Norte". */
+    public static String nombreTienda(String linea) {
+        int parentesis = linea.indexOf(" (");
+        if (parentesis < 0) {
+            return linea.trim();
+        }
+        return linea.substring(0, parentesis).trim();
+    }
 }

@@ -55,6 +55,7 @@ public class ClubFachada implements FachadaTorneos {
     private PersistenciaClub persistencia;
     private OperacionesComercio comercio;
     private final HistorialRanking historialRanking = new HistorialRanking();
+    private java.util.function.Supplier<java.time.LocalDate> reloj = java.time.LocalDate::now;
 
     public ClubFachada(OperacionesComercio comercio, RegistroTurnos registroTurnos, PersistenciaClub persistencia) {
         this.comercio = comercio;
@@ -163,7 +164,10 @@ public class ClubFachada implements FachadaTorneos {
 
     /** Después de cada resultado se anota el puntaje nuevo de cada jugador (gráfica de ranking). */
     private void guardarPuntajesEnHistorial(Torneo torneo, Encuentro encuentro) {
-        java.time.LocalDate hoy = java.time.LocalDate.now();
+        if (torneo.getModalidad() == Modalidad.CONJUNTO) {
+            return; // el ranking de la gráfica es de jugadores individuales
+        }
+        java.time.LocalDate hoy = reloj.get();
         List<ParticipanteTorneo> lados = List.of(encuentro.getLocal(), encuentro.getVisitante());
         for (ParticipanteTorneo lado : lados) {
             for (Usuario u : lado.darIntegrantes()) {
@@ -173,6 +177,9 @@ public class ClubFachada implements FachadaTorneos {
     }
 
     public HistorialRanking getHistorialRanking() { return historialRanking; }
+
+    /** Cambia de dónde sale la fecha "de hoy" del historial. Solo lo usa el generador de datos de ejemplo. */
+    public void setReloj(java.util.function.Supplier<java.time.LocalDate> reloj) { this.reloj = reloj; }
 
     @Override
     public void finalizarTorneo(String loginAdmin, String idTorneo) {

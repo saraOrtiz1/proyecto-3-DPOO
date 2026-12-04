@@ -1,1 +1,51 @@
 # idTorneo;tipo(J jugador, P pareja, E equipo);participante;preferencial;montoPagado;confirmacionPago
+T1;J;socio1;false;0.0;
+T1;J;socio2;false;0.0;
+T1;J;socio3;false;0.0;
+T1;J;socio4;false;0.0;
+T2;J;socio1;true;0.0;
+T2;J;socio2;true;0.0;
+T2;J;socio3;false;0.0;
+T2;J;socio4;false;0.0;
+T3;J;socio1;false;0.0;
+T3;J;socio2;false;0.0;
+T3;J;socio3;false;0.0;
+T3;J;socio4;false;0.0;
+T4;J;socio1;true;30000.0;PAGO-Copa Tenis 4-socio1
+T4;J;socio2;true;30000.0;PAGO-Copa Tenis 4-socio2
+T4;J;socio3;false;30000.0;PAGO-Copa Tenis 4-socio3
+T4;J;socio4;false;30000.0;PAGO-Copa Tenis 4-socio4
+T5;J;socio1;true;0.0;
+T5;J;socio2;true;0.0;
+T5;J;socio3;false;0.0;
+T5;J;socio4;false;0.0;
+T6;J;socio1;true;0.0;
+T6;J;socio2;true;0.0;
+T6;J;socio3;false;0.0;
+T6;J;socio4;false;0.0;
+T7;J;socio1;true;30000.0;PAGO-Copa Tenis 7-socio1
+T7;J;socio2;true;30000.0;PAGO-Copa Tenis 7-socio2
+T7;J;socio3;false;30000.0;PAGO-Copa Tenis 7-socio3
+T7;J;socio4;false;30000.0;PAGO-Copa Tenis 7-socio4
+T8;J;socio1;true;0.0;
+T8;J;socio2;true;0.0;
+T8;J;socio3;false;0.0;
+T8;J;socio4;false;0.0;
+T9;J;socio1;true;0.0;
+T9;J;socio2;true;0.0;
+T9;J;socio3;false;0.0;
+T9;J;socio4;false;0.0;
+T10;E;Halcones|socio1|;false;0.0;
+T10;E;Tigres|socio2|;false;0.0;
+T10;E;Lobos|socio3|;false;0.0;
+T10;E;Aguilas|socio4|;false;0.0;
+T11;E;Halcones|socio1|;true;30000.0;PAGO-Liga Futbol Sala 2-Halcones
+T11;E;Tigres|socio2|;true;30000.0;PAGO-Liga Futbol Sala 2-Tigres
+T11;E;Lobos|socio3|;false;30000.0;PAGO-Liga Futbol Sala 2-Lobos
+T11;E;Aguilas|socio4|;false;30000.0;PAGO-Liga Futbol Sala 2-Aguilas
+T12;E;Halcones|socio1|;true;0.0;
+T12;E;Tigres|socio2|;true;0.0;
+T12;E;Lobos|socio3|;false;0.0;
+T12;E;Aguilas|socio4|;false;0.0;
+T13;J;socio1;true;0.0;
+T13;J;socio2;true;0.0;

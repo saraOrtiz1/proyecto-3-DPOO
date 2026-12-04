@@ -1,1 +1,19 @@
 # idTorneo;premio
+T1;Bono B-T1-1 del 20% para Mateo Ríos
+T2;Bono B-T2-1 del 20% para Carlos Pérez
+T3;Bono B-T3-1 del 20% para Mateo Ríos
+T4;1. puesto: $72000 para Ana Torres
+T4;2. puesto: $36000 para Mateo Ríos
+T4;3. puesto: $12000 para Carlos Pérez
+T5;Bono B-T5-1 del 20% para Carlos Pérez
+T6;Bono B-T6-1 del 20% para Valentina Cruz
+T7;1. puesto: $72000 para Ana Torres
+T7;2. puesto: $36000 para Valentina Cruz
+T7;3. puesto: $12000 para Carlos Pérez
+T8;Bono B-T8-1 del 20% para Ana Torres
+T9;Bono B-T9-1 del 20% para Valentina Cruz
+T10;Bono B-T10-1 del 20% para Ana Torres
+T11;1. puesto: $72000 para Equipo Lobos (se entrega al capitán Mateo Ríos)
+T11;2. puesto: $36000 para Equipo Tigres (se entrega al capitán Ana Torres)
+T11;3. puesto: $12000 para Equipo Aguilas (se entrega al capitán Valentina Cruz)
+T12;Bono B-T12-1 del 20% para Ana Torres

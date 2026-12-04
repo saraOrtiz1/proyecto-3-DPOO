@@ -1,0 +1,109 @@
+# login;disciplina;fecha(AAAA-MM-DD);puntaje
+socio1;Tenis;2026-10-27;1016
+socio4;Tenis;2026-10-27;984
+socio2;Tenis;2026-10-27;984
+socio3;Tenis;2026-10-27;1016
+socio1;Tenis;2026-10-27;1032
+socio3;Tenis;2026-10-27;1000
+socio4;Tenis;2026-10-27;1000
+socio2;Tenis;2026-10-27;968
+socio1;Tenis;2026-10-27;1013
+socio2;Tenis;2026-10-27;987
+socio3;Tenis;2026-10-27;1016
+socio4;Tenis;2026-10-27;984
+socio1;Tenis;2026-11-03;1028
+socio4;Tenis;2026-11-03;969
+socio2;Tenis;2026-11-03;1004
+socio3;Tenis;2026-11-03;999
+socio1;Tenis;2026-11-03;1043
+socio3;Tenis;2026-11-03;984
+socio4;Tenis;2026-11-03;955
+socio2;Tenis;2026-11-03;1018
+socio1;Tenis;2026-11-03;1058
+socio2;Tenis;2026-11-03;1003
+socio3;Tenis;2026-11-03;999
+socio4;Tenis;2026-11-03;940
+socio1;Tenis de mesa;2026-11-05;984
+socio4;Tenis de mesa;2026-11-05;1016
+socio2;Tenis de mesa;2026-11-05;1016
+socio3;Tenis de mesa;2026-11-05;984
+socio1;Tenis de mesa;2026-11-05;968
+socio3;Tenis de mesa;2026-11-05;1000
+socio4;Tenis de mesa;2026-11-05;1032
+socio2;Tenis de mesa;2026-11-05;1000
+socio1;Tenis de mesa;2026-11-05;985
+socio2;Tenis de mesa;2026-11-05;983
+socio3;Tenis de mesa;2026-11-05;1017
+socio4;Tenis de mesa;2026-11-05;1015
+socio1;Tenis;2026-11-10;1037
+socio4;Tenis;2026-11-10;961
+socio2;Tenis;2026-11-10;987
+socio3;Tenis;2026-11-10;1015
+socio1;Tenis;2026-11-10;1052
+socio3;Tenis;2026-11-10;1000
+socio4;Tenis;2026-11-10;946
+socio2;Tenis;2026-11-10;1002
+socio1;Tenis;2026-11-10;1034
+socio2;Tenis;2026-11-10;1020
+socio3;Tenis;2026-11-10;1014
+socio4;Tenis;2026-11-10;932
+socio1;Tenis;2026-11-17;1045
+socio4;Tenis;2026-11-17;921
+socio2;Tenis;2026-11-17;1036
+socio3;Tenis;2026-11-17;998
+socio1;Tenis;2026-11-17;1059
+socio3;Tenis;2026-11-17;984
+socio4;Tenis;2026-11-17;910
+socio2;Tenis;2026-11-17;1047
+socio1;Tenis;2026-11-17;1074
+socio2;Tenis;2026-11-17;1032
+socio3;Tenis;2026-11-17;997
+socio4;Tenis;2026-11-17;897
+socio1;Tenis de mesa;2026-11-19;1002
+socio4;Tenis de mesa;2026-11-19;998
+socio2;Tenis de mesa;2026-11-19;969
+socio3;Tenis de mesa;2026-11-19;1031
+socio1;Tenis de mesa;2026-11-19;987
+socio3;Tenis de mesa;2026-11-19;1046
+socio4;Tenis de mesa;2026-11-19;1013
+socio2;Tenis de mesa;2026-11-19;954
+socio1;Tenis de mesa;2026-11-19;1001
+socio2;Tenis de mesa;2026-11-19;940
+socio3;Tenis de mesa;2026-11-19;1028
+socio4;Tenis de mesa;2026-11-19;1031
+socio1;Tenis;2026-11-24;1050
+socio4;Tenis;2026-11-24;921
+socio2;Tenis;2026-11-24;1014
+socio3;Tenis;2026-11-24;1015
+socio1;Tenis;2026-11-24;1064
+socio3;Tenis;2026-11-24;1001
+socio4;Tenis;2026-11-24;909
+socio2;Tenis;2026-11-24;1026
+socio1;Tenis;2026-11-24;1046
+socio2;Tenis;2026-11-24;1044
+socio3;Tenis;2026-11-24;981
+socio4;Tenis;2026-11-24;929
+socio1;Tenis;2026-12-01;1057
+socio4;Tenis;2026-12-01;918
+socio2;Tenis;2026-12-01;1057
+socio3;Tenis;2026-12-01;968
+socio1;Tenis;2026-12-01;1037
+socio3;Tenis;2026-12-01;988
+socio4;Tenis;2026-12-01;940
+socio2;Tenis;2026-12-01;1035
+socio1;Tenis;2026-12-01;1021
+socio2;Tenis;2026-12-01;1051
+socio3;Tenis;2026-12-01;1002
+socio4;Tenis;2026-12-01;926
+socio1;Tenis de mesa;2026-12-03;1018
+socio4;Tenis de mesa;2026-12-03;1014
+socio2;Tenis de mesa;2026-12-03;960
+socio3;Tenis de mesa;2026-12-03;1008
+socio1;Tenis de mesa;2026-12-03;1034
+socio3;Tenis de mesa;2026-12-03;992
+socio4;Tenis de mesa;2026-12-03;1028
+socio2;Tenis de mesa;2026-12-03;946
+socio1;Tenis de mesa;2026-12-03;1014
+socio2;Tenis de mesa;2026-12-03;966
+socio3;Tenis de mesa;2026-12-03;978
+socio4;Tenis de mesa;2026-12-03;1042
