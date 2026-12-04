@@ -1,0 +1,42 @@
+package interfaz;
+
+import javax.swing.JPanel;
+
+import fachada.FachadaTorneos;
+import fachada.OperacionesComercio;
+
+/** Ventana de entrenadores y fisioterapeutas. */
+public class VentanaEmpleado extends VentanaPrincipal {
+
+    public static final String MIS_TURNOS = "Mis turnos";
+    public static final String CAMBIO_TURNO = "Solicitar cambio de turno";
+    public static final String MIS_SOLICITUDES = "Mis solicitudes";
+    public static final String INSCRIBIRME = "Inscribirme a un torneo";
+    public static final String SALIRME = "Salirme de un torneo";
+    public static final String MIS_TORNEOS = "Mis torneos";
+    public static final String CONSULTAR_TORNEOS = "Consultar torneos";
+    public static final String SUGERIR = "Sugerir un producto";
+    public static final String MIS_SUGERENCIAS = "Mis sugerencias";
+    public static final String ALERGENOS = "Completar alérgenos";
+
+    public VentanaEmpleado(FachadaTorneos fachada, OperacionesComercio comercio, String login) {
+        super(fachada, comercio, login);
+    }
+
+    @Override
+    protected String darTitulo() {
+        return "Empleado";
+    }
+
+    @Override
+    protected String[] darOpciones() {
+        String[] opciones = { MIS_TURNOS, CAMBIO_TURNO, MIS_SOLICITUDES, MIS_TORNEOS, INSCRIBIRME,
+                SALIRME, CONSULTAR_TORNEOS, SUGERIR, MIS_SUGERENCIAS, ALERGENOS };
+        return opciones;
+    }
+
+    @Override
+    protected JPanel crearPanel(String opcion) {
+        return new PanelPendiente(opcion);
+    }
+}
