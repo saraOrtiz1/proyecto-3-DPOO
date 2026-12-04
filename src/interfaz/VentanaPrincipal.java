@@ -9,6 +9,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -36,6 +38,7 @@ public abstract class VentanaPrincipal extends JFrame implements ActionListener 
     protected String loginActual;
 
     private CardLayout tarjetas;
+    private Map<String, JPanel> paneles;
     private JPanel panelContenido;
     private JLabel lblOpcionActual;
 
@@ -54,9 +57,12 @@ public abstract class VentanaPrincipal extends JFrame implements ActionListener 
 
         tarjetas = new CardLayout();
         panelContenido = new JPanel(tarjetas);
+        paneles = new HashMap<String, JPanel>();
         String[] opciones = darOpciones();
         for (int i = 0; i < opciones.length; i++) {
-            panelContenido.add(crearPanel(opciones[i]), opciones[i]);
+            JPanel panel = crearPanel(opciones[i]);
+            paneles.put(opciones[i], panel);
+            panelContenido.add(panel, opciones[i]);
         }
         add(panelContenido, BorderLayout.CENTER);
 
@@ -114,7 +120,12 @@ public abstract class VentanaPrincipal extends JFrame implements ActionListener 
         return menu;
     }
 
+    /** Muestra el panel de la opción y, si muestra datos que cambian, los vuelve a cargar. */
     protected void mostrarOpcion(String opcion) {
+        JPanel panel = paneles.get(opcion);
+        if (panel instanceof PanelActualizable) {
+            ((PanelActualizable) panel).actualizar();
+        }
         tarjetas.show(panelContenido, opcion);
         lblOpcionActual.setText(opcion);
     }

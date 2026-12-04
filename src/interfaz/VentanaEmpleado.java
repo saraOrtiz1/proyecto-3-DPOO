@@ -37,6 +37,16 @@ public class VentanaEmpleado extends VentanaPrincipal {
 
     @Override
     protected JPanel crearPanel(String opcion) {
+        // Las pantallas de torneos son las mismas del participante
+        if (opcion.equals(MIS_TORNEOS)) {
+            return new PanelMisTorneos(fachada, loginActual);
+        } else if (opcion.equals(INSCRIBIRME)) {
+            return new PanelInscribirse(fachada, loginActual);
+        } else if (opcion.equals(SALIRME)) {
+            return new PanelSalirme(fachada, loginActual);
+        } else if (opcion.equals(CONSULTAR_TORNEOS)) {
+            return new PanelConsultarTorneos(fachada);
+        }
         return new PanelPendiente(opcion);
     }
 }

@@ -36,7 +36,25 @@ public class VentanaParticipante extends VentanaPrincipal {
 
     @Override
     protected JPanel crearPanel(String opcion) {
-        // Las pantallas se van agregando aquí a medida que se construyen
+        if (opcion.equals(MIS_TORNEOS)) {
+            return new PanelMisTorneos(fachada, loginActual);
+        } else if (opcion.equals(INSCRIBIRME)) {
+            return new PanelInscribirse(fachada, loginActual);
+        } else if (opcion.equals(SALIRME)) {
+            return new PanelSalirme(fachada, loginActual);
+        } else if (opcion.equals(CONSULTAR_TORNEOS)) {
+            return new PanelConsultarTorneos(fachada);
+        } else if (opcion.equals(MIS_BONOS)) {
+            return new PanelMisBonos(fachada, loginActual);
+        } else if (opcion.equals(TIENDA)) {
+            return new PanelTienda(fachada, comercio, loginActual);
+        } else if (opcion.equals(CAFETERIA)) {
+            return new PanelCafeteria(comercio, loginActual);
+        } else if (opcion.equals(RESERVAR)) {
+            return new PanelReservar(fachada, loginActual);
+        } else if (opcion.equals(MIS_RESERVAS)) {
+            return new PanelMisReservas(fachada, loginActual);
+        }
         return new PanelPendiente(opcion);
     }
 }

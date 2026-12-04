@@ -141,8 +141,12 @@ public class DialogoCrearCuenta extends JDialog implements ActionListener {
             mostrarError("Todos los campos son obligatorios.");
             return;
         }
-        if (esEstudiante && codigo.isEmpty()) {
-            mostrarError("Escriba el código estudiantil.");
+        if (esEstudiante && !codigo.matches("\\d{9}")) {
+            mostrarError("El código estudiantil debe tener exactamente 9 dígitos.");
+            return;
+        }
+        if (password.length() < 8 || !password.matches(".*[A-Za-z].*") || !password.matches(".*\\d.*")) {
+            mostrarError("La contraseña debe tener mínimo 8 caracteres, con letras y números.");
             return;
         }
 
