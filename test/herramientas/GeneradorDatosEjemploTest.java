@@ -116,7 +116,9 @@ public class GeneradorDatosEjemploTest {
     @Test
     public void testNoGeneraSobreDatosExistentesSalvoQueSePidaReiniciar() throws Exception {
         String carpeta = copiaDeLosDatos();
-        GeneradorDatosEjemplo.generar(carpeta, false);
+        // La copia puede traer datos ya generados (si se corrió el generador sobre datos/),
+        // así que se empieza siempre de una carpeta limpia
+        GeneradorDatosEjemplo.generar(carpeta, true);
         assertThrows(IllegalStateException.class, () -> GeneradorDatosEjemplo.generar(carpeta, false));
         // Con --reiniciar vuelve a generar lo mismo, sin duplicar nada
         OperacionesComercio[] c = new OperacionesComercio[1];
