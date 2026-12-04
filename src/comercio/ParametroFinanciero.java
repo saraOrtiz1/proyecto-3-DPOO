@@ -5,6 +5,7 @@ public class ParametroFinanciero {
     private double impuestoConsumo;
     private double tasaPuntos;
     private double porcentajeDescuento;
+    private double tarifaMensualidad = 80000.0;
 
     public ParametroFinanciero(double iva, double impuestoConsumo, double tasaPuntos, double porcentajeDescuento) {
         this.iva = iva;
@@ -19,6 +20,9 @@ public class ParametroFinanciero {
     public void setImpuestoConsumo(double impuestoConsumo) { this.impuestoConsumo = impuestoConsumo; }
     public double getTasaPuntos() { return tasaPuntos; }
     public void setTasaPuntos(double tasaPuntos) { this.tasaPuntos = tasaPuntos; }
+    /** Lo que cuesta la mensualidad de un socio, antes de impuestos. */
+    public double getTarifaMensualidad() { return tarifaMensualidad; }
+    public void setTarifaMensualidad(double tarifaMensualidad) { this.tarifaMensualidad = tarifaMensualidad; }
     public double getPorcentajeDescuento() { return porcentajeDescuento; }
     public void setPorcentajeDescuento(double porcentajeDescuento) { this.porcentajeDescuento = porcentajeDescuento; }
 }

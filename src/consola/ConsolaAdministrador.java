@@ -52,11 +52,12 @@ public class ConsolaAdministrador extends ConsolaBase {
         lector.mostrar("  8. Revisar solicitudes de cambio de turno");
         lector.mostrar("  9. Trasladar un producto entre tiendas");
         lector.mostrar(" 10. Revisar sugerencias de nuevos productos");
+        lector.mostrar(" 11. Registrar el pago de la mensualidad de un socio");
     }
 
     @Override
     protected int cantidadOpciones() {
-        return 10;
+        return 11;
     }
 
     @Override
@@ -72,6 +73,7 @@ public class ConsolaAdministrador extends ConsolaBase {
             case 8 -> ejecutar(this::revisarCambiosDeTurno);
             case 9 -> ejecutar(this::trasladarProducto);
             case 10 -> ejecutar(this::revisarSugerencias);
+            case 11 -> ejecutar(this::registrarMensualidad);
             default -> lector.mostrar("Opción no válida.");
         }
         return true;
@@ -198,6 +200,11 @@ public class ConsolaAdministrador extends ConsolaBase {
         }
         comercio.aprobarSugerencia(id, tienda, cantidad);
         lector.mostrar("Sugerencia aprobada: el producto ya está disponible para la venta.");
+    }
+
+    private void registrarMensualidad() {
+        String socio = lector.leerTextoNoVacio("Usuario del socio que pagó la mensualidad:");
+        lector.mostrar(comercio.registrarPagoMensualidad(socio));
     }
 
     private String pedirTorneo() {

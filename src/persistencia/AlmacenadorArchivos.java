@@ -80,7 +80,8 @@ public class AlmacenadorArchivos {
         return new PrintWriter(new FileWriter(archivo, agregar));
     }
 
-    // Formato: tipo;fecha(yyyy-MM-dd HH:mm);comprador;subtotal;total;puntos
+    // Formato: tipo;fecha(yyyy-MM-dd HH:mm);comprador;subtotal;total;puntos;impuesto;propina
+    // (el total ya incluye el impuesto; el ingreso del club es total - impuesto - propina)
     public static void guardarVenta(String ruta, Venta venta) throws Exception {
         if (venta == null) {
             return;
@@ -89,11 +90,19 @@ public class AlmacenadorArchivos {
                 : (venta instanceof VentaCafeteria) ? "CAFETERIA" : "VENTA";
         String comprador = (venta.getComprador() == null) ? "" : venta.getComprador().getLogin();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+        double impuesto = 0;
+        double propina = 0;
+        if (venta instanceof Compra) {
+            impuesto = ((Compra) venta).getIva();
+        } else if (venta instanceof VentaCafeteria) {
+            impuesto = ((VentaCafeteria) venta).getImpuestoConsumo();
+            propina = ((VentaCafeteria) venta).getPropina();
+        }
 
         try (PrintWriter pw = abrirParaAgregar(ruta, true)) {
             pw.println(tipo + ";" + sdf.format(venta.getFecha()) + ";" + comprador + ";"
                     + venta.getSubtotal() + ";" + venta.getTotal() + ";"
-                    + venta.getPuntosFidelidadGenerados());
+                    + venta.getPuntosFidelidadGenerados() + ";" + impuesto + ";" + propina);
         }
     }
 

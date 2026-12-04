@@ -19,6 +19,8 @@ import comercio.GeneradorReportes;
 import comercio.GestorDescuentos;
 import comercio.GestorSugerencias;
 import comercio.Impuestos;
+import comercio.PagoMensualidad;
+import comercio.ParametroFinanciero;
 import comercio.Inventario;
 import comercio.Producto;
 import comercio.Snack;
@@ -54,6 +56,7 @@ public class OperacionesComercio {
     private final Map<String, Socio> socios = new HashMap<>();
     private final Map<String, CuentaPuntos> cuentasPuntos = new HashMap<>();
     private final List<Venta> ventasNuevas = new ArrayList<>();
+    private final List<PagoMensualidad> pagosMensualidad = new ArrayList<>();
 
     public OperacionesComercio(GestorDescuentos gestorDescuentos, Impuestos impuestos,
             CalculadorPuntos calculadorPuntos, ReglaBebidaCaliente reglaBebidaCaliente,
@@ -131,6 +134,36 @@ public class OperacionesComercio {
     }
 
     /** Ventas hechas en esta ejecución, para que la persistencia las agregue al archivo. */
+    /** Todas las ventas: las que ya estaban guardadas y las de esta ejecución. */
+    public List<Venta> darVentas() {
+        return generadorReportes.getVentas();
+    }
+
+    public List<PagoMensualidad> darPagosMensualidad() {
+        return pagosMensualidad;
+    }
+
+    /** La usa la persistencia al cargar los pagos guardados. */
+    public void registrarPagoAnterior(PagoMensualidad pago) {
+        pagosMensualidad.add(pago);
+    }
+
+    /**
+     * Registra el pago de la mensualidad de un socio: tarifa más IVA, igual que la tienda.
+     * @return un texto con el valor cobrado.
+     */
+    public String registrarPagoMensualidad(String loginSocio) {
+        if (!socios.containsKey(loginSocio)) {
+            throw new OperacionRechazadaException("El usuario \"" + loginSocio + "\" no es un socio del club.");
+        }
+        ParametroFinanciero parametros = impuestos.getParametroFinanciero();
+        double subtotal = parametros.getTarifaMensualidad();
+        double iva = subtotal * parametros.getIva();
+        pagosMensualidad.add(new PagoMensualidad(loginSocio, new Date(), subtotal, iva));
+        return "Mensualidad registrada para " + loginSocio + ". Tarifa: " + subtotal + " | IVA: " + iva
+                + " | Total: " + (subtotal + iva);
+    }
+
     public List<Venta> darVentasNuevas() {
         return ventasNuevas;
     }

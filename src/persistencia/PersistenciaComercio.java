@@ -21,6 +21,7 @@ import comercio.CodigoDescuento;
 import comercio.Compra;
 import comercio.CuentaPuntos;
 import comercio.Producto;
+import comercio.PagoMensualidad;
 import comercio.Snack;
 import comercio.SugerenciaProducto;
 import comercio.Alergeno;
@@ -103,6 +104,9 @@ public class PersistenciaComercio {
         }
         for (Venta v : cargarVentas(socios)) {
             comercio.registrarVentaAnterior(v);
+        }
+        for (PagoMensualidad p : cargarMensualidades()) {
+            comercio.registrarPagoAnterior(p);
         }
     }
 
@@ -201,6 +205,19 @@ public class PersistenciaComercio {
 
     // Formato (el mismo de AlmacenadorArchivos.guardarVenta):
     // tipo;fecha(yyyy-MM-dd HH:mm);comprador;subtotal;total;puntos
+    // Formato: loginSocio;fecha(yyyy-MM-dd HH:mm);subtotal;impuesto
+    private List<PagoMensualidad> cargarMensualidades() throws Exception {
+        List<PagoMensualidad> pagos = new ArrayList<>();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+        for (String[] p : leerLineas(ruta("mensualidades.txt"))) {
+            if (p.length < 4) {
+                continue;
+            }
+            pagos.add(new PagoMensualidad(p[0], sdf.parse(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3])));
+        }
+        return pagos;
+    }
+
     private List<Venta> cargarVentas(Map<String, Socio> socios) throws Exception {
         List<Venta> ventas = new ArrayList<>();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
@@ -213,10 +230,13 @@ public class PersistenciaComercio {
             double total = Double.parseDouble(partes[4]);
             int puntos = Integer.parseInt(partes[5]);
             Venta venta;
+            // Las ventas guardadas antes de existir estas columnas no traen impuesto ni propina
+            double impuesto = partes.length >= 7 ? Double.parseDouble(partes[6]) : 0;
+            double propina = partes.length >= 8 ? Double.parseDouble(partes[7]) : 0;
             if (partes[0].equals("TIENDA")) {
-                venta = new Compra(fecha, subtotal, total, puntos, 0);
+                venta = new Compra(fecha, subtotal, total, puntos, impuesto);
             } else if (partes[0].equals("CAFETERIA")) {
-                venta = new VentaCafeteria(fecha, subtotal, total, puntos, 0, 0);
+                venta = new VentaCafeteria(fecha, subtotal, total, puntos, impuesto, propina);
             } else {
                 venta = new Venta(fecha, subtotal, total, puntos);
             }
@@ -240,6 +260,15 @@ public class PersistenciaComercio {
             AlmacenadorArchivos.guardarVenta(ruta("ventas.txt"), v);
         }
         comercio.darVentasNuevas().clear();
+
+        // Las mensualidades se reescriben completas
+        SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+        try (PrintWriter pw = new PrintWriter(new FileWriter(ruta("mensualidades.txt")))) {
+            pw.println("# loginSocio;fecha(yyyy-MM-dd HH:mm);subtotal;impuesto");
+            for (PagoMensualidad p : comercio.darPagosMensualidad()) {
+                pw.println(p.getLoginSocio() + ";" + formato.format(p.getFecha()) + ";" + p.getSubtotal() + ";" + p.getImpuesto());
+            }
+        }
 
         // Los turnos cambian cuando se aprueba un cambio de turno
         try (PrintWriter pw = new PrintWriter(new FileWriter(ruta("turnos.txt")))) {
