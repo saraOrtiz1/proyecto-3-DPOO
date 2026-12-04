@@ -1,0 +1,16 @@
+T1;entrenador1;Laura Gómez;Lunes;06:00-14:00;Gimnasio;ENTRENADOR
+T2;entrenador2;Andrés Rojas;Lunes;06:00-14:00;Gimnasio;ENTRENADOR
+T3;fisio1;Paula Méndez;Lunes;06:00-14:00;Fisioterapia;FISIOTERAPEUTA
+T4;entrenador3;Camilo Vargas;Lunes;14:00-22:00;Gimnasio;ENTRENADOR
+T5;entrenador4;Daniela Mora;Lunes;14:00-22:00;Gimnasio;ENTRENADOR
+T6;fisio2;Sofía Herrera;Lunes;14:00-22:00;Fisioterapia;FISIOTERAPEUTA
+T7;entrenador3;Camilo Vargas;Miercoles;06:00-14:00;Gimnasio;ENTRENADOR
+T8;entrenador4;Daniela Mora;Miercoles;06:00-14:00;Gimnasio;ENTRENADOR
+T9;fisio1;Paula Méndez;Miercoles;06:00-14:00;Fisioterapia;FISIOTERAPEUTA
+T10;entrenador1;Laura Gómez;Miercoles;14:00-22:00;Gimnasio;ENTRENADOR
+T11;entrenador2;Andrés Rojas;Miercoles;14:00-22:00;Gimnasio;ENTRENADOR
+T12;fisio2;Sofía Herrera;Miercoles;14:00-22:00;Fisioterapia;FISIOTERAPEUTA
+T13;entrenador2;Andrés Rojas;Viernes;06:00-14:00;Gimnasio;ENTRENADOR
+T14;entrenador3;Camilo Vargas;Viernes;06:00-14:00;Gimnasio;ENTRENADOR
+T15;entrenador4;Daniela Mora;Viernes;06:00-14:00;Gimnasio;ENTRENADOR
+T16;fisio2;Sofía Herrera;Viernes;06:00-14:00;Fisioterapia;FISIOTERAPEUTA

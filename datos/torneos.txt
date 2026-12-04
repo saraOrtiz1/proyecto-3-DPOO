@@ -1,0 +1,1 @@
+# id;tipo;nombre;disciplina;modalidad;fecha;edadMaxima;nivel;cupos;tarifa;estado;cuposPreferenciales

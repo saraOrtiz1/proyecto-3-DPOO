@@ -1,0 +1,4 @@
+# nombre;maxInstalacionesSimultaneas;modalidades permitidas (INDIVIDUAL|DOBLES)
+Pádel;2;DOBLES
+Tenis;2;INDIVIDUAL|DOBLES
+Tenis de mesa;3;INDIVIDUAL|DOBLES

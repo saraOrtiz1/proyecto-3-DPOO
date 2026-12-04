@@ -1,0 +1,4 @@
+socio1;0
+socio2;0
+socio3;0
+socio4;0

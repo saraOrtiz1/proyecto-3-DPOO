@@ -1,0 +1,6 @@
+# nombre;categoria;precio;cantidadDisponible;tienda
+Raqueta de pádel;Raquetas;200000.0;5;Tienda Norte
+Tubo de pelotas;Pelotas;5000.0;20;Tienda Norte
+Camiseta del club;Ropa;60000.0;10;Tienda Norte
+Tubo de pelotas;Pelotas;5000.0;12;Tienda Sur
+Toalla deportiva;Accesorios;25000.0;15;Tienda Sur

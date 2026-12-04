@@ -1,0 +1,11 @@
+# nombre;disciplina;tipo (PADEL|TENIS|MESA);techada;restringeBebidasCalientes;capacidadJugadores
+Cancha Pádel 1;Pádel;PADEL;true;true;4
+Cancha Pádel 2;Pádel;PADEL;false;false;4
+Cancha Pádel 3;Pádel;PADEL;false;false;4
+Cancha Tenis 1;Tenis;TENIS;false;false;4
+Cancha Tenis 2;Tenis;TENIS;false;false;4
+Cancha Tenis 3;Tenis;TENIS;false;false;4
+Mesa 1;Tenis de mesa;MESA;true;true;4
+Mesa 2;Tenis de mesa;MESA;true;true;4
+Mesa 3;Tenis de mesa;MESA;true;true;4
+Mesa 4;Tenis de mesa;MESA;true;true;4
